@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim High Health — Wellness Clinic & Studio · Port Credit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --forest:  #1C2B22;
+  --dark:    #142019;
+  --sage:    #4A7055;
+  --sage-lt: #6A9472;
+  --coral:   #D4623A;
+  --coral-lt:#E07A55;
+  --gold:    #C49A5A;
+  --gold-lt: #D8B278;
+  --cream:   #F5EFE4;
+  --ivory:   #FAF8F4;
+  --stone:   #7A7068;
+  --white:   #FFFFFF;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--forest);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s;}
+nav.scrolled{background:rgba(28,43,34,.97);backdrop-filter:blur(16px);padding:1rem 4rem;box-shadow:0 1px 0 rgba(212,98,58,.15);}
+.logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:500;color:var(--white);letter-spacing:.04em;text-decoration:none;}
+.logo span{color:var(--coral);}
+.nav-links{display:flex;gap:3rem;list-style:none;}
+.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--coral-lt);}
+.nav-btn{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);background:var(--coral);padding:.7rem 1.6rem;text-decoration:none;transition:background .2s;}
+.nav-btn:hover{background:var(--coral-lt);}
+
+/* HERO */
+.hero{height:100vh;min-height:700px;position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(110deg,rgba(28,43,34,.92) 0%,rgba(28,43,34,.75) 45%,rgba(28,43,34,.25) 100%);}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:6rem 4rem 4rem;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;}
+.hero-tag{font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--coral-lt);margin-bottom:1.75rem;display:flex;align-items:center;gap:.75rem;}
+.hero-tag::before{content:'';display:block;width:32px;height:1px;background:var(--coral);opacity:.7;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,5.5rem);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:1.5rem;}
+.hero-h1 em{font-style:italic;color:var(--gold-lt);}
+.hero-p{font-size:.95rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.85;margin-bottom:2.5rem;max-width:430px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-coral{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);background:var(--coral);padding:1rem 2rem;text-decoration:none;transition:background .2s;}
+.btn-coral:hover{background:var(--coral-lt);}
+.btn-ghost{font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.2);padding:1rem 2rem;text-decoration:none;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--coral-lt);color:var(--coral-lt);}
+.hero-badges{display:flex;gap:2.5rem;}
+.hb-item{display:flex;flex-direction:column;gap:.25rem;}
+.hb-lbl{font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28);}
+.hb-val{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);}
+
+/* Right: service pill cards */
+.hero-right{display:flex;flex-direction:column;gap:1rem;}
+.hero-pill-title{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.25rem;}
+.hero-services-list{display:flex;flex-direction:column;gap:.5rem;}
+.hs-item{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:.85rem 1.1rem;transition:all .2s;}
+.hs-item:hover{background:rgba(212,98,58,.12);border-color:rgba(212,98,58,.3);}
+.hs-icon{font-size:1.1rem;flex-shrink:0;}
+.hs-name{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.75);}
+.hs-sub{font-size:.68rem;color:rgba(255,255,255,.3);margin-top:.15rem;}
+.hero-contact-card{background:rgba(212,98,58,.12);border:1px solid rgba(212,98,58,.25);padding:1.1rem 1.4rem;margin-top:.5rem;}
+.hcc-lbl{font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-lt);opacity:.85;margin-bottom:.3rem;}
+.hcc-val{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white);}
+
+/* STRIP */
+.strip{background:var(--coral);padding:1.2rem 4rem;display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap;}
+.strip-item{font-size:.72rem;font-weight:500;letter-spacing:.07em;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.5rem;}
+.strip-item::before{content:'·';font-size:1.2rem;opacity:.5;}
+
+/* ABOUT */
+.about{background:var(--ivory);padding:0;}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.about-img-col{position:relative;overflow:hidden;min-height:600px;}
+.about-img-col img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-badge{position:absolute;bottom:2rem;left:2rem;background:var(--forest);color:var(--white);padding:1.25rem 1.6rem;}
+.ab-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:400;display:block;margin-bottom:.25rem;}
+.ab-title{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-lt);opacity:.85;}
+.about-text{padding:5rem;}
+.about-label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--coral);margin-bottom:1.25rem;}
+.about-h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;color:var(--forest);line-height:1.2;margin-bottom:1.75rem;}
+.about-h2 em{font-style:italic;color:var(--sage);}
+.about-p{font-size:.92rem;line-height:1.95;color:var(--stone);margin-bottom:1.25rem;}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem;padding-top:2rem;border-top:1px solid #e2dbd0;}
+.afeat{font-size:.82rem;color:var(--forest);font-weight:500;display:flex;align-items:center;gap:.6rem;}
+.afeat::before{content:'';width:16px;height:1px;background:var(--coral);flex-shrink:0;}
+
+/* GALLERY */
+.gallery{background:var(--forest);}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:3px;}
+.gal-item{overflow:hidden;position:relative;}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;filter:brightness(.75);}
+.gal-item:hover img{transform:scale(1.06);filter:brightness(.95);}
+.gal-item.wide{grid-column:span 2;}
+.gal-item.tall{grid-row:span 2;}
+.gal-cap{position:absolute;bottom:0;left:0;right:0;padding:1.25rem 1.5rem;background:linear-gradient(to top,rgba(28,43,34,.85),transparent);color:var(--white);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .3s;}
+.gal-item:hover .gal-cap{opacity:1;}
+
+/* SERVICES */
+.services{background:var(--forest);padding:8rem 4rem;}
+.svc-inner{max-width:1200px;margin:0 auto;}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;}
+.svc-label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--coral-lt);margin-bottom:1rem;}
+.svc-h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:400;color:var(--white);line-height:1.2;}
+.svc-h2 em{font-style:italic;color:var(--gold-lt);}
+.svc-right-text{font-size:.85rem;color:rgba(255,255,255,.3);max-width:280px;text-align:right;line-height:1.8;}
+.svc-list{display:flex;flex-direction:column;}
+.svc-row{display:grid;grid-template-columns:90px 1fr auto;gap:2rem;align-items:center;padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,.06);transition:all .3s;}
+.svc-row:first-child{border-top:1px solid rgba(255,255,255,.06);}
+.svc-row:hover{padding-left:.75rem;}
+.svc-thumb{width:90px;height:65px;object-fit:cover;opacity:.55;transition:opacity .3s;flex-shrink:0;}
+.svc-row:hover .svc-thumb{opacity:1;}
+.svc-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:.3rem;transition:color .3s;}
+.svc-row:hover .svc-name{color:var(--gold-lt);}
+.svc-desc{font-size:.78rem;line-height:1.78;color:rgba(255,255,255,.33);}
+.svc-tag{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-lt);border:1px solid rgba(212,98,58,.25);padding:.3rem .75rem;white-space:nowrap;opacity:.8;}
+
+/* JULIETA QUOTE */
+.quote-split{display:grid;grid-template-columns:1fr 1fr;}
+.qs-img{position:relative;overflow:hidden;min-height:520px;}
+.qs-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.qs-img::after{content:'';position:absolute;inset:0;background:rgba(28,43,34,.2);}
+.qs-text{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:6rem 5rem;}
+.qt-label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--coral);margin-bottom:1.5rem;}
+.qt-quote{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.2vw,1.85rem);font-weight:400;font-style:italic;color:var(--forest);line-height:1.6;margin-bottom:1.75rem;}
+.qt-author{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);}
+.qt-hr{width:40px;height:1px;background:var(--coral);margin:2rem 0;}
+.qt-sub{font-size:.9rem;line-height:1.85;color:var(--stone);}
+
+/* CLASSES BAND */
+.classes-band{background:var(--cream);padding:6rem 4rem;}
+.classes-inner{max-width:1200px;margin:0 auto;}
+.classes-label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--coral);margin-bottom:1.25rem;}
+.classes-h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;color:var(--forest);margin-bottom:3rem;line-height:1.2;}
+.classes-h2 em{font-style:italic;}
+.classes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.class-card{background:var(--white);overflow:hidden;border-bottom:3px solid transparent;transition:border-color .3s;}
+.class-card:hover{border-bottom-color:var(--coral);}
+.cc-img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s;}
+.class-card:hover .cc-img{transform:scale(1.03);}
+.cc-body{padding:1.75rem;}
+.cc-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:500;color:var(--forest);margin-bottom:.5rem;}
+.cc-desc{font-size:.82rem;line-height:1.8;color:var(--stone);}
+.cc-cta{display:inline-block;margin-top:1.25rem;font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--coral);}
+
+/* HOURS */
+.hours{background:var(--dark);padding:8rem 4rem;}
+.hours-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;}
+.hours-label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--coral-lt);margin-bottom:1.25rem;}
+.hours-h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;color:var(--white);line-height:1.2;margin-bottom:2.5rem;}
+.hours-h2 em{font-style:italic;color:var(--gold-lt);}
+.hours-tbl{width:100%;border-collapse:collapse;}
+.hours-tbl tr{border-bottom:1px solid rgba(255,255,255,.06);}
+.hours-tbl tr:last-child{border:none;}
+.hours-tbl td{padding:.9rem 0;font-size:.88rem;color:rgba(255,255,255,.45);}
+.hours-tbl td:last-child{text-align:right;font-weight:600;color:rgba(255,255,255,.8);}
+.map-wrap{overflow:hidden;margin-bottom:1.5rem;}
+.map-wrap iframe{width:100%;height:290px;border:none;display:block;filter:sepia(20%);}
+.contact-box{background:rgba(212,98,58,.07);border:1px solid rgba(212,98,58,.15);padding:1.6rem 1.75rem;display:flex;flex-direction:column;gap:.8rem;}
+.cb-row{display:flex;gap:.85rem;align-items:flex-start;}
+.cb-icon{font-size:.9rem;opacity:.4;flex-shrink:0;margin-top:.1rem;}
+.cb-lbl{font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-lt);opacity:.75;margin-bottom:.22rem;}
+.cb-val{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.5;text-decoration:none;}
+.cb-val:hover{color:var(--coral-lt);}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;padding:8rem 4rem;text-align:center;}
+.cta-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;}
+.cta-overlay{position:absolute;inset:0;background:rgba(28,43,34,.9);}
+.cta-inner{position:relative;z-index:2;}
+.cta-label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--coral-lt);margin-bottom:1.5rem;}
+.cta-h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,4rem);font-weight:400;color:var(--white);margin-bottom:.75rem;line-height:1.12;}
+.cta-h2 em{font-style:italic;color:var(--gold-lt);}
+.cta-sub{font-size:.88rem;color:rgba(255,255,255,.35);margin-bottom:3rem;line-height:1.7;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-fill-coral{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);background:var(--coral);padding:1rem 2.2rem;text-decoration:none;transition:background .2s;}
+.btn-fill-coral:hover{background:var(--coral-lt);}
+.btn-outline-w{font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.18);padding:1rem 2.2rem;text-decoration:none;transition:all .2s;}
+.btn-outline-w:hover{border-color:var(--coral-lt);color:var(--coral-lt);}
+
+footer{background:#0D1610;padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:.95rem;color:rgba(255,255,255,.28);}
+.footer-copy{font-size:.7rem;color:rgba(255,255,255,.16);}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.2);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--coral-lt);}
+
+@media(max-width:960px){
+  nav,nav.scrolled{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;}
+  .hero-right{display:none;}
+  .strip{padding:1.2rem 1.5rem;gap:1.5rem;}
+  .about,.services,.hours,.classes-band,.cta{padding:5rem 1.5rem;}
+  .about-inner{grid-template-columns:1fr;}
+  .about-text{padding:3rem 0;}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px;}
+  .gal-item.wide,.gal-item.tall{grid-column:span 1;grid-row:span 1;}
+  .svc-top{flex-direction:column;align-items:flex-start;gap:1rem;}
+  .svc-right-text{text-align:left;}
+  .svc-row{grid-template-columns:1fr auto;gap:1rem;}
+  .svc-thumb{display:none;}
+  .quote-split{grid-template-columns:1fr;}
+  .qs-img{min-height:280px;}
+  .qs-text{padding:4rem 2rem;}
+  .classes-grid{grid-template-columns:1fr;}
+  .hours-inner{grid-template-columns:1fr;gap:3rem;}
+  footer{padding:2rem 1.5rem;flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Aim <span>High</span> Health</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:4168021618" class="nav-btn">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Wellness Clinic & Studio · Port Credit</div>
+      <h1 class="hero-h1">Your guide to a<br>healthier, more<br><em>fulfilling life</em></h1>
+      <p class="hero-p">Manual therapy, massage, kinesiology, yoga and fitness — all under one roof in the heart of Port Credit. Founded by Julieta, with 25+ years of movement expertise.</p>
+      <div class="hero-btns">
+        <a href="tel:4168021618" class="btn-coral">Book a Session</a>
+        <a href="https://aimhighhealth.com/schedule/" target="_blank" class="btn-ghost">View Schedule</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hb-item"><span class="hb-lbl">Phone</span><span class="hb-val">(416) 802-1618</span></div>
+        <div class="hb-item"><span class="hb-lbl">Location</span><span class="hb-val">Port Credit</span></div>
+        <div class="hb-item"><span class="hb-lbl">Experience</span><span class="hb-val">25+ Years</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pill-title">What We Offer</div>
+      <div class="hero-services-list">
+        <div class="hs-item"><span class="hs-icon">🤲</span><div><div class="hs-name">Manual Therapy</div><div class="hs-sub">Kinesiologist · Soft tissue release</div></div></div>
+        <div class="hs-item"><span class="hs-icon">💆</span><div><div class="hs-name">Massage Therapy</div><div class="hs-sub">Registered Massage Therapists</div></div></div>
+        <div class="hs-item"><span class="hs-icon">🧘</span><div><div class="hs-name">Yoga Classes</div><div class="hs-sub">All levels · Group & private</div></div></div>
+        <div class="hs-item"><span class="hs-icon">🏋️</span><div><div class="hs-name">Fitness Classes</div><div class="hs-sub">Movement · Strength · Conditioning</div></div></div>
+      </div>
+      <div class="hero-contact-card">
+        <div class="hcc-lbl">Book Today</div>
+        <div class="hcc-val">(416) 802-1618</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">Manual Therapy · Massage · Kinesiology</div>
+  <div class="strip-item">Yoga & Fitness Classes</div>
+  <div class="strip-item">360 Revus Ave, Port Credit</div>
+  <div class="strip-item">(416) 802-1618</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-col">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Julieta — Founder of Aim High Health">
+      <div class="about-badge">
+        <span class="ab-name">Julieta</span>
+        <span class="ab-title">Founder & Kinesiologist · 25+ Years</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="about-label">Our Story</div>
+      <h2 class="about-h2">Movement, therapy<br>and <em>community</em> — together</h2>
+      <p class="about-p">Aim High Health was founded by Julieta, a kinesiologist and personal trainer with over 25 years of experience in movement and wellness. Her vision was simple but powerful: bring manual therapy, massage, kinesiology, yoga, and fitness together in one place where the whole community could heal, grow, and thrive.</p>
+      <p class="about-p">Located at 360 Revus Avenue in Port Credit, we are more than a clinic. We are a space of support, accountability, and personal growth — where every client is seen, heard, and genuinely cared for.</p>
+      <div class="about-feats">
+        <div class="afeat">25+ years of expertise</div>
+        <div class="afeat">Registered therapists</div>
+        <div class="afeat">Group & private sessions</div>
+        <div class="afeat">Kinesiology practice</div>
+        <div class="afeat">Community-first approach</div>
+        <div class="afeat">Port Credit location</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="gal-grid">
+    <div class="gal-item wide">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80" alt="Yoga class">
+      <div class="gal-cap">Yoga Classes</div>
+    </div>
+    <div class="gal-item tall">
+      <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=600&q=80" alt="Stretching">
+      <div class="gal-cap">Movement & Stretch</div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?auto=format&fit=crop&w=600&q=80" alt="Fitness">
+      <div class="gal-cap">Fitness Training</div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80" alt="Therapy">
+      <div class="gal-cap">Manual Therapy</div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=600&q=80" alt="Studio">
+      <div class="gal-cap">Our Studio</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-inner">
+    <div class="svc-top">
+      <div>
+        <div class="svc-label">What We Do</div>
+        <h2 class="svc-h2">Treatments designed<br>to <em>move you forward</em></h2>
+      </div>
+      <p class="svc-right-text">Every service is rooted in one goal — helping you move better, feel less pain, and live more fully.</p>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row">
+        <img class="svc-thumb" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=180&h=130&q=80" alt="Manual therapy">
+        <div>
+          <div class="svc-name">Manual Therapy · Kinesiologist</div>
+          <p class="svc-desc">Through soft tissue release, functional stretching, small muscular and joint manipulations, and whole-body movement assessment. Julieta's 25-year movement background informs every session, helping you understand and reclaim your body.</p>
+        </div>
+        <span class="svc-tag">Individual</span>
+      </div>
+      <div class="svc-row">
+        <img class="svc-thumb" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=180&h=130&q=80" alt="Massage therapy">
+        <div>
+          <div class="svc-name">Massage Therapy · RMT</div>
+          <p class="svc-desc">Provided by our Registered Massage Therapists, our massage sessions focus on genuine therapeutic outcomes — pain relief, injury recovery, stress reduction, and deep relaxation. Every session is tailored, every client is listened to.</p>
+        </div>
+        <span class="svc-tag">60 / 90 min</span>
+      </div>
+      <div class="svc-row">
+        <img class="svc-thumb" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=180&h=130&q=80" alt="Yoga">
+        <div>
+          <div class="svc-name">Yoga Classes</div>
+          <p class="svc-desc">Group and private yoga sessions designed for all levels. Whether you're new to practice or deepening an existing one, our instructors guide you through movement that builds strength, flexibility, and genuine calm.</p>
+        </div>
+        <span class="svc-tag">Group · Private</span>
+      </div>
+      <div class="svc-row">
+        <img class="svc-thumb" src="https://images.unsplash.com/photo-1581009137042-c552e485697a?auto=format&fit=crop&w=180&h=130&q=80" alt="Fitness">
+        <div>
+          <div class="svc-name">Fitness Classes</div>
+          <p class="svc-desc">Movement-based fitness classes combining strength, conditioning, and functional training. Built around the same philosophy that drives everything at Aim High — move better, have less pain, enjoy your life more fully.</p>
+        </div>
+        <span class="svc-tag">Group · Private</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JULIETA QUOTE -->
+<div class="quote-split">
+  <div class="qs-img">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Wellness studio">
+  </div>
+  <div class="qs-text">
+    <div class="qt-label">Our Philosophy</div>
+    <p class="qt-quote">"Moving our bodies and caring for our muscles will help us all live our best lives and become the best versions of ourselves."</p>
+    <div class="qt-author">Julieta — Founder, Aim High Health</div>
+    <div class="qt-hr"></div>
+    <p class="qt-sub">We've built a long-standing relationship with our Port Credit community — based on friendship, kindness, and a shared belief that movement is medicine. Come inside and let our team guide you.</p>
+  </div>
+</div>
+
+<!-- CLASSES -->
+<section class="classes-band" id="classes">
+  <div class="classes-inner">
+    <div class="classes-label">Group Sessions</div>
+    <h2 class="classes-h2">Join the <em>community</em></h2>
+    <div class="classes-grid">
+      <div class="class-card">
+        <img class="cc-img" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Yoga">
+        <div class="cc-body">
+          <div class="cc-name">Yoga — All Levels</div>
+          <p class="cc-desc">From beginner flows to more advanced practice. Our yoga classes build strength, improve flexibility, and create genuine calm that you carry beyond the studio.</p>
+          <a href="https://aimhighhealth.com/schedule/" target="_blank" class="cc-cta">View Schedule →</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <img class="cc-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Fitness">
+        <div class="cc-body">
+          <div class="cc-name">Fitness & Conditioning</div>
+          <p class="cc-desc">Movement-based fitness that builds functional strength and endurance. Classes designed to challenge you progressively and keep you showing up week after week.</p>
+          <a href="https://aimhighhealth.com/schedule/" target="_blank" class="cc-cta">View Schedule →</a>
+        </div>
+      </div>
+      <div class="class-card">
+        <img class="cc-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Private sessions">
+        <div class="cc-body">
+          <div class="cc-name">Private Sessions</div>
+          <p class="cc-desc">One-on-one attention from Julieta or one of our therapists. Whether for injury rehabilitation, personal training goals, or deeper yoga practice — your session, your pace.</p>
+          <a href="tel:4168021618" class="cc-cta">Book Directly →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <div class="hours-inner">
+    <div>
+      <div class="hours-label">Find Us</div>
+      <h2 class="hours-h2">Hours &<br><em>Location</em></h2>
+      <table class="hours-tbl">
+        <tr><td>Monday</td><td>By Appointment</td></tr>
+        <tr><td>Tuesday</td><td>By Appointment</td></tr>
+        <tr><td>Wednesday</td><td>By Appointment</td></tr>
+        <tr><td>Thursday</td><td>By Appointment</td></tr>
+        <tr><td>Friday</td><td>By Appointment</td></tr>
+        <tr><td>Saturday</td><td>By Appointment</td></tr>
+        <tr><td>Sunday</td><td>By Appointment</td></tr>
+      </table>
+      <p style="font-size:.8rem;color:rgba(255,255,255,.3);margin-top:1.5rem;line-height:1.7;">Classes run on a rotating schedule.<br><a href="https://aimhighhealth.com/schedule/" target="_blank" style="color:var(--coral-lt);text-decoration:none;">View the full schedule →</a></p>
+    </div>
+    <div id="contact">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886!2d-79.5765767!3d43.5647485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b4799dafffc4b%3A0xc48478bc7a3932b4!2sAim%20High%20Health!5e0!3m2!1sen!2sca!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="contact-box">
+        <div class="cb-row"><span class="cb-icon">📍</span><div><div class="cb-lbl">Address</div><a href="https://maps.app.goo.gl/CyzzcwRFqmbGZmvT9" class="cb-val" target="_blank">360 Revus Ave Unit 14, Mississauga, ON L5G 4S4</a></div></div>
+        <div class="cb-row"><span class="cb-icon">📞</span><div><div class="cb-lbl">Phone</div><a href="tel:4168021618" class="cb-val">(416) 802-1618</a></div></div>
+        <div class="cb-row"><span class="cb-icon">✉️</span><div><div class="cb-lbl">Email</div><a href="mailto:admin@aimhighhealth.com" class="cb-val">admin@aimhighhealth.com</a></div></div>
+        <div class="cb-row"><span class="cb-icon">📱</span><div><div class="cb-lbl">Instagram</div><a href="https://www.instagram.com/aim_high_health/" target="_blank" class="cb-val">@aim_high_health</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-img"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <div class="cta-label">Start Your Journey</div>
+    <h2 class="cta-h2">Move better.<br>Feel <em>stronger</em>. Live fuller.</h2>
+    <p class="cta-sub">360 Revus Ave, Port Credit · (416) 802-1618<br>Manual therapy · Massage · Yoga · Fitness</p>
+    <div class="cta-btns">
+      <a href="tel:4168021618" class="btn-fill-coral">Call (416) 802-1618</a>
+      <a href="https://aimhighhealth.com/schedule/" target="_blank" class="btn-outline-w">View Schedule</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Aim High Health · Port Credit, Mississauga</div>
+  <div class="footer-copy">© 2025 Aim High Health. 360 Revus Ave Unit 14, Mississauga, ON L5G 4S4.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#classes">Classes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 80));
+</script>
+</body>
+</html>
